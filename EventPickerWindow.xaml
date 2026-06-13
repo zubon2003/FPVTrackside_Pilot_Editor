@@ -1,0 +1,24 @@
+<Window x:Class="PilotEditor.EventPickerWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="イベントを選択"
+        Height="420" Width="640"
+        WindowStartupLocation="CenterOwner"
+        ShowInTaskbar="False">
+    <DockPanel Margin="8">
+        <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal"
+                    HorizontalAlignment="Right" Margin="0,8,0,0">
+            <Button Content="OK" Width="90" IsDefault="True" Click="Ok_Click" Margin="0,0,8,0"/>
+            <Button Content="キャンセル" Width="90" IsCancel="True"/>
+        </StackPanel>
+        <ListView x:Name="listView" MouseDoubleClick="ListView_MouseDoubleClick">
+            <ListView.View>
+                <GridView>
+                    <GridViewColumn Header="イベント名" Width="240" DisplayMemberBinding="{Binding Name}"/>
+                    <GridViewColumn Header="最終使用" Width="130" DisplayMemberBinding="{Binding LastOpenedText}"/>
+                    <GridViewColumn Header="フォルダ" Width="230" DisplayMemberBinding="{Binding FolderName}"/>
+                </GridView>
+            </ListView.View>
+        </ListView>
+    </DockPanel>
+</Window>
